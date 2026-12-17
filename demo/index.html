@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shree Ram Flour Mill — Grinding Purity Since 1991</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif; background: #F8EEDC; color: #4A2A1F;
+      min-height: 100vh; display: flex; flex-direction: column;
+    }
+    a { text-decoration: none; color: inherit; }
+    .demo-banner {
+      background: #2d1810; color: #f8eedc; padding: 8px 20px; font-size: 12.5px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .demo-banner a { color: #e8c97a; font-weight: 700; }
+    .top-bar { background: #4A2A1F; color: #e8c97a; text-align: center; padding: 7px 16px; font-size: 13px; }
+    .header {
+      background: #fff7e6; border-bottom: 2px solid #e8c97a; position: sticky; top: 0; z-index: 100;
+      padding: 12px 24px;
+    }
+    .header-inner {
+      max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; color: #4A2A1F; }
+    .brand img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid #d79a3e; }
+    .nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    .nav-btn {
+      background: transparent; border: 1px solid transparent; padding: 8px 14px; border-radius: 8px;
+      font-weight: 700; font-size: 13.5px; color: #4A2A1F; cursor: pointer;
+    }
+    .nav-btn.active, .nav-btn:hover { background: #e8c97a; }
+    .nav-btn.cart { background: #4A2A1F; color: #e8c97a; }
+    .hero { background: linear-gradient(135deg, #fff7e6 60%, #f3e0b8 100%); padding: 56px 24px; }
+    .hero-inner {
+      max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px; align-items: center;
+    }
+    .hero-badge {
+      display: inline-block; background: #d79a3e; color: #fff; font-size: 12px; font-weight: 700;
+      padding: 6px 15px; border-radius: 20px; margin-bottom: 14px; text-transform: uppercase;
+    }
+    .hero h1 { font-size: clamp(28px, 4vw, 44px); line-height: 1.18; font-weight: 800; margin-bottom: 14px; }
+    .hero h1 span { color: #d79a3e; }
+    .hero p { color: #7a6a55; font-size: 16px; line-height: 1.7; margin-bottom: 24px; }
+    .hero img { width: 100%; border-radius: 20px; box-shadow: 0 18px 42px rgba(74,42,31,0.18); max-height: 340px; object-fit: cover; }
+    .stats-bar { background: #4A2A1F; color: #fff; padding: 24px; }
+    .stats-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; text-align: center; }
+    .stats-inner strong { display: block; font-size: 26px; color: #e8c97a; }
+    .stats-inner span { font-size: 13px; color: #e6d5b8; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 38px 24px 64px; flex: 1; width: 100%; }
+    .cats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .cat-btn {
+      padding: 8px 16px; border-radius: 999px; border: 1px solid #d79a3e; background: #fff;
+      color: #4A2A1F; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .cat-btn.active { background: #d79a3e; color: #fff; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 20px; }
+    .card {
+      background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid #eed9b7;
+      box-shadow: 0 4px 16px rgba(74,42,31,0.08); display: flex; flex-direction: column;
+    }
+    .card img { width: 100%; height: 175px; object-fit: cover; background: #fff7e6; }
+    .card-body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 18px;
+      border-radius: 9px; border: none; background: #d79a3e; color: #fff; font-weight: 700; cursor: pointer; font-size: 13.5px;
+    }
+    .btn:hover { background: #be8631; }
+    .btn-dark { background: #4A2A1F; color: #e8c97a; }
+    .panel { background: #fff; border-radius: 16px; padding: 24px; border: 1px solid #eed9b7; box-shadow: 0 4px 16px rgba(74,42,31,0.07); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 10px; border-bottom: 1px solid #f1e3ca; text-align: left; }
+    input, select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #dcc094; }
+    footer { background: #4A2A1F; color: #e8c97a; text-align: center; padding: 20px; font-size: 13px; margin-top: auto; }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: #4A2A1F; color: #e8c97a;
+      padding: 12px 18px; border-radius: 10px; font-weight: 700; display: none; z-index: 200;
+    }
+    @media (max-width: 820px) { .hero-inner, .stats-inner { grid-template-columns: 1fr 1fr; } .hero-inner { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    <span><strong>Shree Ram Flour Mill</strong> — Live GitHub Pages Preview (Full PHP + MySQL WAMP source in repo)</span>
+    <div>
+      <a href="https://github.com/Thakkar1810/shree-ram-flour-mill" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+      &nbsp;•&nbsp;
+      <a href="https://thakkar1810.github.io/maitri-thakkar-portfolio/">Back to Maitri's Portfolio</a>
+    </div>
+  </div>
+  <div class="top-bar">Grinding Purity Since 1991 • Opp. Shree Ram Madhuli, Nana Bazar, V.V. Nagar, Anand</div>
+
+  <header class="header">
+    <div class="header-inner">
+      <a href="#home" class="brand" onclick="switchView('home');return false;">
+        <img src="./imagess/logo.jpg" alt="Shree Ram Flour Mill Logo" />
+        <span>Shree Ram Flour Mill</span>
+      </a>
+      <nav class="nav">
+        <button class="nav-btn active" data-view="home" onclick="switchView('home')">Home</button>
+        <button class="nav-btn" data-view="products" onclick="switchView('products')">All Flours (21)</button>
+        <button class="nav-btn" data-view="about" onclick="switchView('about')">About Heritage</button>
+        <button class="nav-btn cart" data-view="cart" onclick="switchView('cart')">Cart (<span id="cartCount">0</span>)</button>
+        <button class="nav-btn" data-view="admin" onclick="switchView('admin')">Admin Panel</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="appRoot"></main>
+
+  <footer>© 2026 Shree Ram Flour Mill (Est. 1991) • Built by Maitri Thakkar</footer>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const PRODUCTS = [
+      { id: 1, name: 'Regular Wheat Flour', price: 40, img: 'r wheat flour.jpg', category: 'wheat' },
+      { id: 2, name: 'Sharbati Wheat Flour', price: 50, img: 'wheat flour.jpg', category: 'wheat' },
+      { id: 3, name: 'Bhaliya Wheat Flour', price: 80, img: 'wheat flour.jpg', category: 'wheat' },
+      { id: 4, name: 'Bajra Flour', price: 50, img: 'bajriflourrrrr.jpg', category: 'millet' },
+      { id: 6, name: 'Chana Dal Flour', price: 100, img: 'chana.jpg', category: 'pulse' },
+      { id: 7, name: 'Mathiya Flour', price: 100, img: 'mathiy.jpg', category: 'pulse' },
+      { id: 8, name: 'Ready to cook Thepla Flour', price: 100, img: 'Thepla.jpg', category: 'special' },
+      { id: 9, name: 'Ready to cook Vada Flour', price: 120, img: 'Vada.jpg', category: 'special' },
+      { id: 11, name: 'Handvo Flour', price: 80, img: 'handvo.jpg', category: 'special' },
+      { id: 12, name: 'Idli Flour', price: 60, img: 'idlii.jpg', category: 'special' },
+      { id: 38, name: 'Ready To Cook Papdi Flour', price: 100, img: 'papdi.jpg', category: 'special' },
+      { id: 39, name: 'Bhakhri Wheat Flour', price: 60, img: 'bhakhriflour.jpg', category: 'wheat' },
+      { id: 40, name: 'Ragi Flour', price: 80, img: 'ragi.jpg', category: 'millet' },
+      { id: 41, name: 'Chorafali Flour', price: 120, img: 'chorafli.jpg', category: 'pulse' },
+      { id: 42, name: 'Rice Flour', price: 60, img: 'riceflour.jpg', category: 'special' },
+      { id: 43, name: 'Multi Grain Flour', price: 80, img: 'multigrain.jpg', category: 'special' },
+      { id: 44, name: 'Jowar Flour', price: 60, img: 'jowarr.jpg', category: 'millet' },
+      { id: 45, name: 'Jav Flour', price: 80, img: 'javv.jpg', category: 'millet' },
+      { id: 47, name: 'Choda Flour', price: 140, img: 'chodaflour.jpg', category: 'pulse' },
+      { id: 48, name: 'Adadiya Pak Flour', price: 140, img: 'Adadiya flour.jpg', category: 'pulse' },
+      { id: 50, name: 'Ladva Flour', price: 60, img: 'ladva flour.jpg', category: 'wheat' }
+    ];
+
+    const state = {
+      view: 'home', cat: 'All', cart: [], invoice: null,
+      orders: [
+        { id: 'SRFM-14', customer: 'Demo Customer', items: 'Idli Flour × 1, Multi Grain Flour × 2', total: 220, status: 'Delivered' },
+        { id: 'SRFM-18', customer: 'Sample Buyer', items: 'Bajra Flour × 2, Jav Flour × 2, Jowar Flour × 2', total: 380, status: 'Pending' }
+      ]
+    };
+
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 2200);
+    }
+
+    function switchView(v) {
+      state.view = v;
+      document.querySelectorAll('.nav-btn[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+      render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function addCart(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      const ex = state.cart.find(c => c.id === id);
+      if (ex) ex.qty += 1; else state.cart.push({ ...p, qty: 1 });
+      document.getElementById('cartCount').textContent = state.cart.reduce((s, i) => s + i.qty, 0);
+      toast('Added ' + p.name);
+    }
+
+    function checkout(e) {
+      e.preventDefault();
+      const total = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const inv = {
+        id: 'SRFM-' + Math.floor(100 + Math.random() * 899),
+        customer: document.getElementById('custName').value,
+        items: state.cart.map(i => `${i.name} × ${i.qty}`).join(', '),
+        lineItems: [...state.cart],
+        total,
+        status: 'Pending'
+      };
+      state.orders.unshift(inv);
+      state.invoice = inv;
+      state.cart = [];
+      document.getElementById('cartCount').textContent = 0;
+      render();
+      toast('Order placed & PDF-ready invoice generated!');
+    }
+
+    function cardHtml(p) {
+      return `
+        <article class="card">
+          <img src="${encodeURI('./imagess/' + p.img)}" alt="${p.name}" loading="lazy" />
+          <div class="card-body">
+            <span style="font-size:11px;font-weight:700;text-transform:uppercase;color:#d79a3e;">${p.category}</span>
+            <h3 style="font-size:16px;">${p.name}</h3>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px;">
+              <strong>₹${p.price} / kg</strong>
+              <button class="btn" style="padding:7px 13px;font-size:12.5px;" onclick="addCart(${p.id})">+ Add</button>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    function render() {
+      const root = document.getElementById('appRoot');
+      if (state.view === 'home') {
+        root.innerHTML = `
+          <section class="hero">
+            <div class="hero-inner">
+              <div>
+                <span class="hero-badge">Serving Anand Since 1991</span>
+                <h1>Freshly Ground Purity for <span>Every Gujarati Home</span></h1>
+                <p>Explore 21 varieties of stone-ground Wheat, Millet, Pulse, and Ready-to-Cook Special flours with online ordering and instant invoicing.</p>
+                <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                  <button class="btn" onclick="switchView('products')">Browse All Flours</button>
+                  <button class="btn btn-dark" onclick="switchView('about')">Our 1991 Story</button>
+                </div>
+              </div>
+              <img src="./imagess/home.jpg" alt="Shree Ram Flour Mill Storefront" />
+            </div>
+          </section>
+          <div class="stats-bar">
+            <div class="stats-inner">
+              <div><strong>1991</strong><span>Established</span></div>
+              <div><strong>21+</strong><span>Flour Varieties</span></div>
+              <div><strong>100%</strong><span>Pure Stone-Milled</span></div>
+              <div><strong>Pure PHP</strong><span>PDF Invoice Engine</span></div>
+            </div>
+          </div>
+          <div class="container">
+            <h2 style="margin-bottom:18px;">Popular Flours</h2>
+            <div class="grid">${PRODUCTS.slice(0, 4).map(cardHtml).join('')}</div>
+          </div>`;
+      } else if (state.view === 'products') {
+        const cats = ['All', 'wheat', 'millet', 'pulse', 'special'];
+        const list = state.cat === 'All' ? PRODUCTS : PRODUCTS.filter(p => p.category === state.cat);
+        root.innerHTML = `
+          <div class="container">
+            <h1 style="margin-bottom:16px;">Complete Flour Catalog</h1>
+            <div class="cats">
+              ${cats.map(c => `<button class="cat-btn ${state.cat === c ? 'active' : ''}" onclick="state.cat='${c}';render();">${c.toUpperCase()}</button>`).join('')}
+            </div>
+            <div class="grid">${list.map(cardHtml).join('')}</div>
+          </div>`;
+      } else if (state.view === 'about') {
+        root.innerHTML = `
+          <div class="container">
+            <div class="panel" style="display:grid;gap:14px;max-width:860px;">
+              <h1>Grinding Purity Since 1991</h1>
+              <p style="line-height:1.75;color:#6b5847;">Founded in 1991 at Nana Bazar, V.V. Nagar, Anand, Shree Ram Flour Mill brings traditional quality online with a full-stack PHP &amp; MySQL ordering platform, customer address book, order history, and a custom zero-dependency PHP PDF invoice generator.</p>
+            </div>
+          </div>`;
+      } else if (state.view === 'cart') {
+        const total = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+        root.innerHTML = `
+          <div class="container" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;">
+            <div class="panel">
+              <h2 style="margin-bottom:14px;">Your Cart</h2>
+              ${state.cart.length === 0 ? '<p>Cart is empty. Add flours from the catalog!</p>' : `
+                <div style="display:grid;gap:10px;margin-bottom:16px;">
+                  ${state.cart.map(c => `<div style="display:flex;justify-content:space-between;"><span>${c.name} × ${c.qty}</span><strong>₹${c.price * c.qty}</strong></div>`).join('')}
+                </div>
+                <p style="font-size:18px;font-weight:800;margin-bottom:14px;">Total: ₹${total}</p>
+                <form onsubmit="checkout(event)" style="display:grid;gap:10px;">
+                  <input id="custName" placeholder="Customer Name" value="Demo Customer" required />
+                  <button type="submit" class="btn">Place Order &amp; Generate Invoice</button>
+                </form>`}
+            </div>
+            ${state.invoice ? `
+              <div class="panel">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <h2>Invoice #${state.invoice.id}</h2>
+                  <button class="btn btn-dark" onclick="window.print()">Print PDF</button>
+                </div>
+                <table><thead><tr><th>Flour</th><th>Qty</th><th>Amount</th></tr></thead>
+                  <tbody>${state.invoice.lineItems.map(i => `<tr><td>${i.name}</td><td>${i.qty}</td><td>₹${i.price * i.qty}</td></tr>`).join('')}</tbody>
+                </table>
+                <p style="text-align:right;font-weight:800;margin-top:12px;">Total: ₹${state.invoice.total}</p>
+              </div>` : ''}
+          </div>`;
+      } else if (state.view === 'admin') {
+        root.innerHTML = `
+          <div class="container">
+            <div class="panel">
+              <h2 style="margin-bottom:14px;">Admin Order Management</h2>
+              <table><thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody>${state.orders.map(o => `<tr><td><strong>${o.id}</strong></td><td>${o.customer}</td><td>${o.items}</td><td>₹${o.total}</td><td>${o.status}</td><td><button class="cat-btn" onclick="const x=state.orders.find(k=>k.id==='${o.id}');x.status=x.status==='Pending'?'Delivered':'Pending';render();">Toggle</button></td></tr>`).join('')}</tbody>
+              </table>
+            </div>
+          </div>`;
+      }
+    }
+    render();
+  </script>
+</body>
+</html>
